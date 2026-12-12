@@ -37,6 +37,3 @@ npm run test:a11y  # in another
 
 Vanilla HTML, CSS, and JavaScript — no framework, no build step, no third-party runtime scripts. Fonts: Fraunces + Public Sans.
 
-## Built by
-
-Eshani Katiyar
