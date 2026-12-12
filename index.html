@@ -113,7 +113,6 @@
   .vision-demo{ border:1px solid var(--line); border-radius:12px; padding:22px; background:var(--bg); transition:filter .15s; }
   .vision-demo h3{ font-family:"Fraunces",serif; font-weight:500; margin:0 0 6px; }
   .vision-demo p{ margin:0; }
-  .lc{ color:#aeb6b2; } /* deliberately low contrast for the demo */
   .ratio{ font-family:ui-monospace,monospace; font-size:.82rem; color:var(--muted); margin-top:10px; }
 
   /* form */
@@ -198,7 +197,7 @@
 
   <section class="lab">
     <div class="lab-head"><span class="lab-num">03</span><h2>See the web with low vision</h2></div>
-    <p class="sub">Low contrast and small text shut out millions of older and low-vision readers. Add blur, then switch on the accessible version.</p>
+    <p class="sub">Small text and visual blur shut out millions of older and low-vision readers. Add blur to simulate it, then switch on the accessible version to scale the text up.</p>
     <div class="panel">
       <div class="vision-controls">
         <label for="blur">Blur <input type="range" id="blur" min="0" max="6" value="0" aria-valuetext="no blur"></label>
@@ -206,12 +205,12 @@
       </div>
       <div class="vision-demo" id="visionDemo">
         <h3 id="visionHeading">Your account balance</h3>
-        <p id="visionText" class="lc">3 pending transactions · balance ₹12,480</p>
-        <p class="ratio" id="ratio">contrast ratio ≈ 1.9 : 1 — fails WCAG AA</p>
+        <p id="visionText">3 pending transactions · balance ₹12,480</p>
+        <p class="ratio" id="ratio">text size: default · contrast meets WCAG AA</p>
       </div>
     </div>
-    <p class="note"><span class="crit">1.4.3</span><span class="crit">1.4.4</span>
-      <strong>Contrast minimum; resize text.</strong> The accessible version lifts contrast past the 4.5 : 1 AA threshold and scales the text up — the line between readable and invisible.</p>
+    <p class="note"><span class="crit">1.4.4</span><span class="crit">1.4.10</span>
+      <strong>Resize text; reflow.</strong> The accessible version scales the text up without breaking the layout — content that stays usable at larger sizes is content a low-vision reader can actually use.</p>
   </section>
 
   <section class="lab">
@@ -281,11 +280,11 @@
     demo.style.filter=`blur(${blur.value}px)`;
     blur.setAttribute('aria-valuetext', blur.value==='0'?'no blur':blur.value+' pixels of blur');
     if(acc.checked){
-      vText.classList.remove('lc'); vText.style.color='var(--ink)'; vText.style.fontSize='1.2rem'; vHead.style.fontSize='1.5rem';
-      ratio.textContent='contrast ratio ≈ 12 : 1 — passes WCAG AAA'; ratio.style.color='var(--ok)';
+      vText.style.fontSize='1.35rem'; vHead.style.fontSize='1.7rem';
+      ratio.textContent='text size: enlarged · contrast meets WCAG AA'; ratio.style.color='var(--ok)';
     }else{
-      vText.classList.add('lc'); vText.style.color=''; vText.style.fontSize=''; vHead.style.fontSize='';
-      ratio.textContent='contrast ratio ≈ 1.9 : 1 — fails WCAG AA'; ratio.style.color='';
+      vText.style.fontSize=''; vHead.style.fontSize='';
+      ratio.textContent='text size: default · contrast meets WCAG AA'; ratio.style.color='';
     }
   }
   blur.addEventListener('input',applyVision); acc.addEventListener('change',applyVision);
