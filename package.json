@@ -1,0 +1,15 @@
+{
+  "name": "perceive",
+  "version": "1.0.0",
+  "description": "An interactive accessibility lab demonstrating WCAG 2.2 AA components, with automated axe-core testing in CI.",
+  "scripts": {
+    "serve": "http-server . -p 8080",
+    "test:a11y": "node a11y-test.js"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.0",
+    "playwright": "^1.48.0",
+    "http-server": "^14.1.1",
+    "wait-on": "^8.0.1"
+  }
+}

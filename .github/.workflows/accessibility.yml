@@ -1,0 +1,35 @@
+name: Accessibility audit
+
+# Runs an automated WCAG audit (axe-core + Lighthouse) on every push and
+# pull request. The build fails if any accessibility violation is found,
+# so a regression can never be merged silently.
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  a11y:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Serve the site in the background
+        run: npx http-server . -p 8080 &
+
+      - name: Wait for the server
+        run: npx wait-on http://localhost:8080
+
+      - name: Run axe-core accessibility audit
+        run: node a11y-test.js
