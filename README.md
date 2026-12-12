@@ -1,39 +1,38 @@
 # Perceive
 
-An interactive accessibility lab that lets a sighted, mouse-using person *experience* the web the way people with disabilities do — then shows how good engineering removes each barrier. Every component is built and tested to **WCAG 2.2 AA**.
+An interactive accessibility lab. It lets anyone sighted and using a mouse feel what the web is actually like through a screen reader, with only a keyboard, or with low vision, and then shows how the right engineering removes each barrier. Everything here is built and tested to WCAG 2.2 AA.
 
-**Live:** _add your Vercel URL here_
+**Live:** https://perceivable.vercel.app
 
-## Why
+## Why I built it
 
-Over a billion people live with a disability, yet the large majority of top websites still have detectable accessibility failures. Most accessibility is invisible when it works, which makes it easy to skip. Perceive makes it visible and tangible.
+Over a billion people live with some disability, and most top websites still fail basic accessibility checks. The hard part is that accessibility is invisible when it's done right, so it's easy to skip. Perceive makes it something you can see and feel for a minute, which is usually all it takes to start caring about it.
 
-## What it does
+## What's inside
 
-- **Screen-reader simulation** — hover or focus two buttons and see exactly what a screen reader announces for each. One is labelled correctly; one is a dead end. *(WCAG 1.1.1, 4.1.2)*
-- **Keyboard-only challenge** — navigate a task with no mouse, with a live progress meter and always-visible focus ring. *(WCAG 2.1.1, 2.4.7)*
-- **Low-vision simulator** — a blur slider and a contrast toggle that flips the on-screen contrast ratio between a failing and a passing value. *(WCAG 1.4.3, 1.4.4)*
-- **Accessible form** — errors are announced through a live region, tied to their field, with focus moved to the problem. *(WCAG 3.3.1, 3.3.2)*
-- **Focus-order visualizer** — a toggle that numbers every focusable element in tab order.
-- **Light / dark themes** that respect `prefers-color-scheme`, plus `prefers-reduced-motion` support.
+- **Screen-reader simulation.** Hover or focus two buttons and watch what a screen reader would actually read out for each. One is labelled properly, the other is a dead end. (WCAG 1.1.1, 4.1.2)
+- **Keyboard-only challenge.** Put your mouse down and get through a task with Tab and Enter, with a progress bar and an always-visible focus ring. (WCAG 2.1.1, 2.4.7)
+- **Low-vision simulator.** A blur slider plus a toggle that scales the text up, so you can see how much text size matters. (WCAG 1.4.4, 1.4.10)
+- **A form that doesn't fail silently.** Submit it empty and the error gets announced and your cursor jumps to the problem. (WCAG 3.3.1, 3.3.2)
+- **Focus-order visualizer.** A toggle that numbers every focusable element in tab order.
+- **Light and dark themes** that follow your system setting, plus reduced-motion support.
 
-## Accessibility testing
+## How accessibility is tested
 
-Accessibility here is enforced, not assumed:
+I didn't want to just claim it was accessible, so the checks run automatically.
 
-- **Automated:** `axe-core` runs against the WCAG 2.2 A and AA rule sets on every push and pull request via GitHub Actions. The build fails if any violation is introduced, so a regression can't be merged silently.
-- **Manual:** verified with full keyboard-only navigation and screen-reader testing (logical focus order, meaningful announcements), plus Lighthouse auditing.
+- **Automated:** axe-core runs against the WCAG 2.2 A and AA rule sets on every push and pull request through GitHub Actions. If anything introduces a violation, the build fails, so a regression can't slip in quietly. It currently passes with zero violations.
+- **Manual:** I also went through it by keyboard only and with a screen reader to check focus order and that everything is announced sensibly, plus Lighthouse.
 
-Run the audit locally:
+To run the audit yourself:
 
 ```bash
 npm install
 npx playwright install chromium
-npm run serve      # in one terminal
-npm run test:a11y  # in another
+npm run serve      # one terminal
+npm run test:a11y  # another terminal
 ```
 
-## Stack
+## Built with
 
-Vanilla HTML, CSS, and JavaScript — no framework, no build step, no third-party runtime scripts. Fonts: Fraunces + Public Sans.
-
+Plain HTML, CSS, and JavaScript. No framework, no build step, no third-party runtime scripts. Fonts are Fraunces and Public Sans.
